@@ -20,8 +20,9 @@ with tab_llm:
     col1, col2 = st.columns(2)
 
     with col1:
-        provider = st.selectbox("LLM 提供者", ["openai", "claude", "ollama"],
-                                 index=["openai", "claude", "ollama"].index(cfg.provider))
+        _providers = ["openai", "claude", "ollama", "deepseek"]
+        provider = st.selectbox("LLM 提供者", _providers,
+                                 index=_providers.index(cfg.provider) if cfg.provider in _providers else 0)
 
         if provider == "openai":
             model = st.selectbox("模型", ["gpt-4o", "gpt-4o-mini", "gpt-4-turbo"],
@@ -38,6 +39,11 @@ with tab_llm:
             )
             api_key = st.text_input("Anthropic API Key", type="password",
                                      value=os.getenv("ANTHROPIC_API_KEY", ""))
+
+        elif provider == "deepseek":
+            model = st.selectbox("模型", ["deepseek-chat", "deepseek-reasoner"], index=0)
+            api_key = st.text_input("DeepSeek API Key", type="password",
+                                     value=os.getenv("DEEPSEEK_API_KEY", ""))
 
         else:  # ollama
             model = st.text_input("Ollama 模型", value=cfg.ollama_model)
@@ -61,6 +67,8 @@ with tab_llm:
             os.environ["OPENAI_API_KEY"] = api_key
         elif api_key and provider == "claude":
             os.environ["ANTHROPIC_API_KEY"] = api_key
+        elif api_key and provider == "deepseek":
+            os.environ["DEEPSEEK_API_KEY"] = api_key
         if provider == "ollama" and "base_url" in dir():
             os.environ["LLM__OLLAMA_BASE_URL"] = base_url
 

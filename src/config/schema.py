@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field, field_validator
 
 
 class LLMConfig(BaseModel):
-    provider: Literal["openai", "claude", "ollama"] = "openai"
+    provider: Literal["openai", "claude", "ollama", "deepseek"] = "openai"
     model: str = "gpt-4o-mini"
     temperature: float = Field(default=0.1, ge=0.0, le=2.0)
     max_tokens: int = Field(default=2000, ge=100, le=32000)
@@ -12,6 +12,8 @@ class LLMConfig(BaseModel):
     max_retries: int = Field(default=3, ge=0)
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen2.5:14b"
+    deepseek_api_key: Optional[str] = None
+    deepseek_base_url: str = "https://api.deepseek.com"
 
 
 class RiskConfig(BaseModel):

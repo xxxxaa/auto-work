@@ -1,6 +1,7 @@
-"""LLM 工厂 - 统一创建 OpenAI / Claude / Ollama 模型实例"""
+"""LLM 工厂 - 统一创建 OpenAI / Claude / Ollama / DeepSeek 模型实例"""
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from typing import Union
 
@@ -9,12 +10,7 @@ from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
 
-# LangChain chat model 类型别名
-ChatModel = Union[
-    "ChatOpenAI",
-    "ChatAnthropic",
-    "ChatOllama",
-]
+ChatModel = Union["ChatOpenAI", "ChatAnthropic", "ChatOllama"]
 
 
 def create_llm(
@@ -28,7 +24,7 @@ def create_llm(
     创建 LLM 实例
 
     Args:
-        provider: openai | claude | ollama（None 使用配置文件值）
+        provider: openai | claude | ollama | deepseek（None 使用配置文件值）
         model: 模型名称
         temperature: 采样温度
         max_tokens: 最大 token 数
@@ -76,8 +72,27 @@ def create_llm(
             num_predict=max_tokens,
         )
 
+    elif provider == "deepseek":
+        # DeepSeek 兼容 OpenAI 接口，直接用 ChatOpenAI 指定 base_url
+        from langchain_openai import ChatOpenAI
+        api_key = (
+            cfg.deepseek_api_key
+            or os.getenv("DEEPSEEK_API_KEY")
+            or os.getenv("OPENAI_API_KEY")
+        )
+        return ChatOpenAI(
+            model=model,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            timeout=cfg.request_timeout,
+            max_retries=cfg.max_retries,
+            streaming=streaming,
+            api_key=api_key,
+            base_url=cfg.deepseek_base_url,
+        )
+
     else:
-        raise ValueError(f"不支持的 LLM 提供者: {provider}")
+        raise ValueError(f"不支持的 LLM 提供者: {provider}（可选: openai | claude | ollama | deepseek）")
 
 
 @lru_cache(maxsize=4)
@@ -93,4 +108,6 @@ def get_fast_llm() -> ChatModel:
         return create_llm(model="gpt-4o-mini")
     elif cfg.provider == "claude":
         return create_llm(model="claude-3-5-haiku-20241022")
+    elif cfg.provider == "deepseek":
+        return create_llm(provider="deepseek", model="deepseek-chat")
     return get_default_llm()
