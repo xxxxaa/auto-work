@@ -6,7 +6,9 @@
       "Bash(python -m py_compile:*)",
       "Bash(python:*)",
       "Bash(pip install:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(curl:*)"
     ]
   }
 }
