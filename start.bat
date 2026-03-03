@@ -90,8 +90,9 @@ if "%MODE%"=="ui" (
     echo.
     "%PYTHON%" -m streamlit run "%ROOT%ui\app.py" ^
         --server.port 8501 ^
-        --server.headless false ^
-        --browser.gatherUsageStats false
+        --server.headless true ^
+        --browser.gatherUsageStats false ^
+        --server.fileWatcherType none
     goto :end
 )
 
