@@ -1,0 +1,7 @@
+llm:
+  provider: openai
+  model: gpt-4o-mini
+  temperature: 0.1
+  max_tokens: 2000
+  request_timeout: 60
+  max_retries: 3

@@ -1,0 +1,16 @@
+strategy:
+  name: mean_reversion
+  enabled: false
+  # 布林带参数
+  bb_period: 20
+  bb_std: 2.0
+  # 均线参数
+  ma_short: 5
+  ma_long: 20
+  # Z-score 阈值
+  zscore_entry: 2.0
+  zscore_exit: 0.5
+  # 回看周期（天）
+  lookback_period: 60
+  # 最低成交量（手）
+  min_volume: 3000

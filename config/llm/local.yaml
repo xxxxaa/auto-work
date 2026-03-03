@@ -1,0 +1,8 @@
+llm:
+  provider: ollama
+  model: qwen2.5:14b
+  temperature: 0.1
+  max_tokens: 2000
+  request_timeout: 120
+  max_retries: 2
+  ollama_base_url: "http://localhost:11434"

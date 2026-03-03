@@ -1,0 +1,15 @@
+app:
+  name: "A股 AI Agent 量化交易系统"
+  version: "0.1.0"
+  debug: false
+  log_level: INFO
+
+database:
+  url: "sqlite:///./data/db/trading.db"
+  echo: false
+
+scheduler:
+  enabled: true
+  morning_scan_cron: "30 9 * * 1-5"
+  afternoon_scan_cron: "0 14 * * 1-5"
+  report_cron: "30 15 * * 1-5"

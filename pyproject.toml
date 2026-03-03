@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "auto-work"
+version = "0.1.0"
+description = "A股 AI Agent 量化交易系统"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[project.scripts]
+auto-work = "main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "ui*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true

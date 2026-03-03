@@ -1,0 +1,19 @@
+trading:
+  mode: paper                   # paper | live
+  initial_capital: 100000.0
+  max_position_size: 0.30
+  commission_rate: 0.0003       # 万3手续费
+  stamp_tax_rate: 0.001         # 千1印花税（仅卖出）
+  transfer_fee_rate: 0.00001    # 过户费（沪市）
+  min_lot_size: 100             # 最小交易单位（股）
+
+# 监视列表（股票代码列表）
+watchlist:
+  - "000001"   # 平安银行
+  - "000002"   # 万科A
+  - "600519"   # 贵州茅台
+  - "600036"   # 招商银行
+  - "000858"   # 五粮液
+  - "002594"   # 比亚迪
+  - "600276"   # 恒瑞医药
+  - "000568"   # 泸州老窖

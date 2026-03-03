@@ -1,0 +1,17 @@
+risk:
+  # 止损比例（相对成本价）
+  stop_loss_pct: 0.05
+  # 止盈比例（相对成本价）
+  take_profit_pct: 0.15
+  # 最大回撤熔断（相对初始净值）
+  max_drawdown_pct: 0.15
+  # 单日亏损上限（相对总资产）
+  daily_loss_limit_pct: 0.03
+  # 单只股票仓位上限（相对总资产）
+  max_single_stock_pct: 0.30
+  # 最大持仓股票数量
+  max_positions: 10
+  # 最小信号置信度（0-1）
+  min_confidence: 0.6
+  # 允许交易涨跌停股票
+  allow_limit_price_trade: false

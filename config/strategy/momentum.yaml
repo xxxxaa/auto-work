@@ -1,0 +1,17 @@
+strategy:
+  name: momentum
+  enabled: true
+  # RSI 参数
+  rsi_period: 14
+  rsi_oversold: 30
+  rsi_overbought: 70
+  # MACD 参数
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  # 均量比
+  volume_ratio_threshold: 1.5
+  # 价格动量回看周期（天）
+  momentum_period: 20
+  # 最低成交量（手）
+  min_volume: 5000
